@@ -6,6 +6,50 @@
 <title>GreenView — Monitoramento urbano inteligente para prefeituras</title>
 <meta name="description" content="GreenView usa visão computacional e IA para identificar problemas urbanos automaticamente, a partir dos veículos que já circulam na sua cidade. Participe da validação com sua prefeitura.">
 <meta name="theme-color" content="#12433A">
+<link rel="canonical" href="https://greenview.ia.br/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="GreenView">
+<meta property="og:url" content="https://greenview.ia.br/">
+<meta property="og:title" content="GreenView — Monitoramento urbano inteligente para prefeituras">
+<meta property="og:description" content="IA que identifica mato alto nas ruas a partir dos veículos que já circulam na cidade.">
+<meta property="og:image" content="https://greenview.ia.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GreenView: monitoramento urbano inteligente para prefeituras">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://greenview.ia.br/#organizacao",
+      "name": "GreenView",
+      "url": "https://greenview.ia.br/",
+      "logo": "https://greenview.ia.br/favicon.png",
+      "description": "Monitoramento urbano com visão computacional e inteligência artificial para prefeituras.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+55-43-99147-1404",
+        "areaServed": "BR",
+        "availableLanguage": "pt-BR"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://greenview.ia.br/#site",
+      "name": "GreenView",
+      "url": "https://greenview.ia.br/",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://greenview.ia.br/#organizacao" }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -439,7 +483,7 @@
               id="mvpPlayer"
               title="Vídeo de demonstração do MVP GreenView"
               loading="eager"
-              referrerpolicy="no-referrer-when-downgrade"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen>
             </iframe>
@@ -569,7 +613,9 @@
 <footer class="site">
   <div class="wrap foot-row">
     <a href="#top" class="logo"><span class="mark" aria-hidden="true"></span>GreenView</a>
-    <span class="mono">Projeto em pré-incubação · Pesquisa de validação de mercado</span>
+    <a href="https://wa.me/5543991471404" target="_blank" rel="noopener" style="font-weight:600;color:var(--forest);text-decoration:underline;text-underline-offset:3px;">WhatsApp: (43) 99147-1404</a>
+    <span class="mono">Projeto incubado na IBIINOVA · Pesquisa de validação de mercado</span>
+    <img src="ibiinova.png" alt="IBIINOVA, incubadora e aceleradora de startups" width="487" height="103" loading="lazy" style="width:170px;height:auto;mix-blend-mode:multiply;">
   </div>
 </footer>
 
@@ -687,14 +733,22 @@
 // porque o YouTube retorna o erro 153 quando o player não recebe a origem do site.
 (function(){
   var player = document.getElementById('mvpPlayer');
-  if(!player) return;
+  if(!player || window.location.protocol === 'file:') return;
   var params = 'rel=0&modestbranding=1&playsinline=1';
-  if(window.location.protocol === 'http:' || window.location.protocol === 'https'){
+  if(window.location.protocol === 'http:' || window.location.protocol === 'https:'){
     params += '&origin=' + encodeURIComponent(window.location.origin);
     params += '&widget_referrer=' + encodeURIComponent(window.location.href);
   }
   player.src = 'https://www.youtube.com/embed/GTytVJlFIBk?' + params;
 })();
+// Aberta direto da pasta (file://), a página não tem endereço de site e o YouTube
+// responde com o erro 153. Nesse caso mostramos a capa com link para o vídeo.
+if(window.location.protocol === 'file:'){
+  document.getElementById('mvpVideo').innerHTML =
+    '<a href="https://www.youtube.com/watch?v=GTytVJlFIBk" target="_blank" rel="noopener" style="position:absolute;inset:0;display:block;">' +
+    '<img src="mvp-video-poster-shorts.png" alt="Capa do vídeo de demonstração do MVP GreenView">' +
+    '<span style="position:absolute;left:50%;bottom:16%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#12433A;font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;">▶ Assistir no YouTube</span></a>';
+}
 </script>
 
 </body>
