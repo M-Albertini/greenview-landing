@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mato alto: monitoramento com IA para prefeituras | GreenView</title>
-<meta name="description" content="Encontre terrenos e calçadas com mato alto usando câmeras em veículos que já circulam na cidade. Conheça o GreenView e leve um piloto ao seu município.">
+<title>Mato alto na cidade: fiscalização com IA | GreenView</title>
+<meta name="description" content="Encontre mato alto e buracos com câmeras nos caminhões de lixo. Instalação simples, foto e local no mapa. Leve o piloto do GreenView para a sua cidade.">
 <meta name="theme-color" content="#12433A">
 <link rel="canonical" href="https://greenview.ia.br/mato-alto.html">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -13,8 +13,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="GreenView">
 <meta property="og:url" content="https://greenview.ia.br/mato-alto.html">
-<meta property="og:title" content="Mato alto: monitoramento com IA para prefeituras | GreenView">
-<meta property="og:description" content="Encontre terrenos e calçadas com mato alto usando câmeras em veículos que já circulam na cidade. Conheça o GreenView e leve um piloto ao seu município.">
+<meta property="og:title" content="Mato alto na cidade: fiscalização com IA | GreenView">
+<meta property="og:description" content="Encontre mato alto e buracos com câmeras nos caminhões de lixo. Instalação simples, foto e local no mapa. Leve o piloto do GreenView para a sua cidade.">
 <meta property="og:image" content="https://greenview.ia.br/compartilhar.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -178,7 +178,47 @@
   .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
   .foot-row .mono{font-size:12px;opacity:.55;}
 
+  /* ---- signature scan map ---- */
+  .scanpanel{
+    background:var(--forest);border-radius:18px;padding:26px;position:relative;
+    box-shadow:var(--shadow);
+  }
+  .scanpanel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .scanpanel-head .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;
+    color:var(--signal-light);border:1px solid rgba(127,217,174,.35);
+    padding:4px 9px;border-radius:100px;display:inline-flex;align-items:center;gap:6px;
+  }
+  .scanpanel-head .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal-light);animation:pulseDot 1.8s infinite;}
+  .scanpanel-head .coords{font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);}
+  @keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .map-frame{
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;
+  }
+  .detect-chip{
+    position:absolute;background:#fff;color:var(--forest);font-family:'IBM Plex Mono',monospace;
+    font-size:11px;padding:6px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.25);
+    opacity:0;animation:chipFade 6s infinite;font-weight:500;
+  }
+  @keyframes chipFade{
+    0%,100%{opacity:0;transform:translateY(4px);}
+    8%,32%{opacity:1;transform:translateY(0);}
+    40%{opacity:0;transform:translateY(-4px);}
+  }
   /* ---- página de mato alto ---- */
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;}
+  .chips span{background:#fff;border:1px solid var(--line-strong);border-radius:100px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--forest);}
+  .chips span::before{content:"✓";color:var(--signal);margin-right:7px;}
+  .cards--3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:900px){ .cards--3{grid-template-columns:1fr;} }
+  .tagon{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--signal);background:rgba(47,158,110,.1);border:1px solid rgba(47,158,110,.4);border-radius:100px;padding:4px 10px;margin-bottom:14px;}
+  .dark{background:var(--forest);}
+  .dark h2{color:#fff;}
+  .dark .sec-head p{color:rgba(255,255,255,.8);opacity:1;}
+  .dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);}
+  .dark .card h3{color:var(--signal-light);}
+  .dark .card p{color:#fff;opacity:.85;}
   .hero h1{font-size:clamp(30px,4.2vw,48px);max-width:860px;}
   .hero .sub{max-width:640px;}
   .cards--4{grid-template-columns:repeat(4,1fr);}
@@ -205,8 +245,9 @@
     <a href="/" class="logo"><span class="mark" aria-hidden="true"></span>GreenView</a>
     <nav class="links" aria-label="Navegação principal">
       <a href="/">Início</a>
+      <a href="#identifica">O que identifica</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#beneficios">Benefícios</a>
+      <a href="#lgpd">LGPD</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
     <a href="pesquisa.html" class="btn btn-primary nav-cta">Responder pesquisa</a>
@@ -215,22 +256,95 @@
 
 <main>
   <section class="hero grid-bg">
-    <div class="wrap">
-      <span class="eyebrow">Mato alto</span>
-      <h1>Monitoramento de mato alto para prefeituras, com inteligência artificial</h1>
-      <p class="sub">O GreenView usa câmeras em veículos que já circulam pela cidade para encontrar mato alto em terrenos, calçadas e canteiros. A equipe recebe a foto e o local no mapa e decide o que fazer.</p>
+    <div class="wrap hero-grid">
+      <div>
+      <span class="eyebrow">Mato alto e buracos</span>
+      <h1>O caminhão de lixo já passa na rua. Agora ele também encontra o mato alto.</h1>
+      <p class="sub">O GreenView transforma a coleta de lixo em um raio-x da cidade. A inteligência artificial identifica mato alto e buracos no caminho e coloca tudo no mapa, com foto e local.</p>
       <div class="hero-ctas">
         <a href="https://wa.me/5543991471404" target="_blank" rel="noopener" class="btn btn-primary">Falar no WhatsApp</a>
-        <a href="#como-funciona" class="btn btn-ghost">Ver como funciona</a>
+        <a href="#identifica" class="btn btn-ghost">Ver o que ele identifica</a>
+      </div>
+      <div class="chips"><span>Instalação simples e rápida</span><span>Sem rota nova</span><span>MVP pronto</span><span>Pensado para a LGPD</span></div>
+      </div>
+      <div>
+        <div class="scanpanel">
+          <div class="scanpanel-head">
+            <span class="tag">Varredura ativa</span>
+            <span class="coords">Mapa ilustrativo</span>
+          </div>
+          <div class="map-frame">
+            <svg viewBox="0 0 400 320" width="100%" role="img" aria-label="Mapa esquemático de varredura urbana com detecção automática de mato alto">
+              <defs>
+                <pattern id="streetgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="320" fill="url(#streetgrid)"/>
+              <!-- main avenues -->
+              <path d="M0 90 H400 M0 210 H400 M110 0 V320 M290 0 V320" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+              <!-- vehicle route -->
+              <path id="route" d="M20 90 H110 V210 H290 V90 H380" fill="none" stroke="var(--signal-light)" stroke-width="2" stroke-dasharray="3 6" opacity="0.55"/>
+              <!-- detection zone (mato alto) -->
+              <polygon points="150,150 190,150 195,190 145,190" fill="rgba(47,158,110,0.28)" stroke="var(--signal-light)" stroke-width="1.3"/>
+              <circle cx="170" cy="170" r="10" fill="none" stroke="var(--signal-light)" stroke-width="1.5">
+                <animate attributeName="r" values="8;26;8" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.9;0;0.9" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <!-- vehicle -->
+              <circle r="5.5" fill="#fff">
+                <animateMotion dur="7s" repeatCount="indefinite" path="M20 90 H110 V210 H290 V90 H380"/>
+              </circle>
+            </svg>
+          </div>
+          <div style="margin-top:14px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.5);">
+            <span>Caminhão da coleta</span>
+            <span>Mato alto: 1 ocorrência</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section" style="background:var(--mist);">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:0;max-width:760px;">
-        <h2>Por que é difícil controlar o mato alto</h2>
-        <p>O mato cresce em toda a cidade ao mesmo tempo, e a equipe de fiscalização não consegue passar por todas as ruas. Por isso, muitos casos só são conhecidos quando um morador reclama. Quem não reclama fica sem atendimento, e a prefeitura não enxerga o quadro completo.</p>
+      <div class="sec-head">
+        <h2>Quando o mato alto vira problema</h2>
+        <p>Muitos casos só chegam à prefeitura quando um morador reclama. O GreenView mostra o problema antes.</p>
+      </div>
+      <div class="cards cards--4">
+        <div class="card"><h3>Atrapalha a passagem</h3><p>O pedestre perde a calçada e acaba andando pela rua.</p></div>
+        <div class="card"><h3>Tira a visão</h3><p>Esquinas e cruzamentos ficam mais perigosos para quem dirige e para quem caminha.</p></div>
+        <div class="card"><h3>Aumenta o risco de incêndio</h3><p>O mato seco pega fogo com facilidade e ameaça as casas vizinhas.</p></div>
+        <div class="card"><h3>Junta bichos e lixo</h3><p>O terreno vira abrigo de animais e ponto de descarte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="identifica">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>O que o GreenView já identifica</h2>
+        <p>Uma única passagem do caminhão, vários problemas encontrados.</p>
+      </div>
+      <div class="cards cards--3">
+        <div class="card"><span class="tagon">Já identifica</span><h3>Mato alto</h3><p>Em terrenos, calçadas e canteiros. Cada caso vira uma ocorrência com foto e local.</p></div>
+        <div class="card"><span class="tagon">Já identifica</span><h3>Mato baixo</h3><p>A cidade acompanha onde o mato está crescendo antes de virar problema.</p></div>
+        <div class="card"><span class="tagon">Já identifica</span><h3>Buracos na rua</h3><p>A mesma câmera que vê o mato também encontra buracos no asfalto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper-2);" id="instalacao">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Instalação simples e rápida, direto no caminhão de lixo</h2>
+        <p>A cidade já paga por essa rota todos os dias. O GreenView faz ela render muito mais.</p>
+      </div>
+      <div class="cards cards--3">
+        <div class="card"><h3>É só acoplar</h3><p>Câmera e um computador compacto no caminhão. O motorista dirige como sempre.</p></div>
+        <div class="card"><h3>Nada de rota nova</h3><p>A leitura da cidade acontece enquanto o lixo é recolhido.</p></div>
+        <div class="card"><h3>Funciona sem internet</h3><p>As ocorrências ficam guardadas e são enviadas quando a conexão volta.</p></div>
       </div>
     </div>
   </section>
@@ -240,23 +354,37 @@
       <div class="sec-head"><h2>Como o GreenView funciona</h2></div>
       <div class="flow">
         <div class="flow-line" aria-hidden="true"></div>
-        <div class="flow-step"><div class="num">01</div><h3>O veículo faz a rota de sempre</h3><p>Uma câmera é instalada em um veículo que já percorre as ruas, como o caminhão de coleta.</p></div>
+        <div class="flow-step"><div class="num">01</div><h3>O caminhão faz a rota da coleta</h3><p>As câmeras vão no caminhão de lixo, que já percorre as ruas da cidade.</p></div>
         <div class="flow-step"><div class="num">02</div><h3>A câmera registra o caminho</h3><p>Cada foto fica ligada ao local em que foi tirada.</p></div>
-        <div class="flow-step"><div class="num">03</div><h3>A IA procura mato alto</h3><p>O sistema separa as imagens que podem ter um problema.</p></div>
-        <div class="flow-step"><div class="num">04</div><h3>A ocorrência vai para o mapa</h3><p>A equipe vê a foto e o endereço aproximado.</p></div>
-        <div class="flow-step"><div class="num">05</div><h3>Uma pessoa decide</h3><p>O gestor confere o caso e encaminha para o fiscal.</p></div>
+        <div class="flow-step"><div class="num">03</div><h3>A IA encontra o problema</h3><p>O sistema separa sozinho as imagens com mato alto e buracos.</p></div>
+        <div class="flow-step"><div class="num">04</div><h3>A ocorrência vai para o mapa</h3><p>A equipe vê a foto e o local de cada caso.</p></div>
+        <div class="flow-step"><div class="num">05</div><h3>O fiscal sai com o destino certo</h3><p>O gestor confirma e encaminha, já com foto e local.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="beneficios" style="background:var(--paper-2);">
+  <section class="section" id="beneficios" style="background:var(--mist);">
     <div class="wrap">
       <div class="sec-head"><h2>O que muda para a prefeitura</h2></div>
       <div class="cards cards--4">
-        <div class="card"><h3>Menos dependência de reclamações</h3><p>Os casos aparecem conforme os veículos passam.</p></div>
-        <div class="card"><h3>Prioridade mais clara</h3><p>O mapa mostra onde os casos se concentram.</p></div>
-        <div class="card"><h3>Registro com foto e local</h3><p>A equipe tem um histórico para acompanhar cada ponto.</p></div>
-        <div class="card"><h3>Nenhuma rota nova</h3><p>A câmera aproveita o trajeto que já existe.</p></div>
+        <div class="card"><h3>Age antes da reclamação</h3><p>A equipe vê o mato alto sem depender do telefonema do morador.</p></div>
+        <div class="card"><h3>Fiscal no lugar certo</h3><p>Ele sai com foto e local em mãos, sem rodar a cidade à procura.</p></div>
+        <div class="card"><h3>Prioridade no mapa</h3><p>O gestor vê onde os casos se concentram e decide por onde começar.</p></div>
+        <div class="card"><h3>Sem rota e sem veículo novo</h3><p>A prefeitura aproveita o caminhão que já está na rua.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="lgpd">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pensado para cumprir a LGPD</h2>
+        <p>O GreenView olha para a rua, não para as pessoas.</p>
+      </div>
+      <div class="cards cards--3">
+        <div class="card"><h3>Rostos e placas borrados</h3><p>O sistema aplica o borrão automático nas imagens analisadas.</p></div>
+        <div class="card"><h3>Cada cidade com os seus dados</h3><p>Uma prefeitura não vê as ocorrências de outra.</p></div>
+        <div class="card"><h3>Acesso controlado</h3><p>Entrada com login e senha, e cada perfil vê só o que precisa.</p></div>
       </div>
     </div>
   </section>
@@ -265,11 +393,12 @@
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:28px;"><h2>Perguntas frequentes</h2></div>
       <div class="faq">
-        <div><h3>O GreenView aplica multas?</h3><p>Não. O sistema aponta possíveis ocorrências. A conferência e qualquer decisão são da equipe da prefeitura.</p></div>
-        <div><h3>A partir de que altura o mato é considerado alto?</h3><p>Depende da regra de cada município. Por isso, o critério é combinado com a prefeitura antes do piloto.</p></div>
-        <div><h3>A IA pode errar?</h3><p>Sim. Sombra, chuva e objetos na frente da câmera podem atrapalhar. Por isso, as ocorrências podem passar por revisão humana.</p></div>
-        <div><h3>É preciso comprar veículos?</h3><p>Não. A proposta é instalar câmera e um pequeno computador em veículos que já circulam.</p></div>
-        <div><h3>O sistema já está pronto para toda a cidade?</h3><p>O GreenView está em desenvolvimento, incubado na IBIINOVA, em Ibiporã (PR). O próximo passo é um piloto em um município, em condições reais.</p></div>
+        <div><h3>O que o GreenView identifica?</h3><p>Mato alto, mato baixo e buracos na rua. Tudo na mesma passagem do caminhão, com foto e local no mapa.</p></div>
+        <div><h3>Quando o mato é considerado alto?</h3><p>Quando ele atrapalha a passagem, tira a visão de quem dirige, aumenta o risco de incêndio ou junta bichos e lixo. É esse mato que o GreenView encontra.</p></div>
+        <div><h3>É difícil instalar?</h3><p>É simples e rápido. A câmera vai direto no caminhão de lixo que a cidade já usa. Sem comprar veículo, sem criar rota e sem mudar o trabalho do motorista.</p></div>
+        <div><h3>O que a prefeitura recebe?</h3><p>Um mapa vivo da cidade, com foto e local de cada ocorrência. O gestor confirma na tela, define a prioridade e o fiscal sai sabendo aonde ir.</p></div>
+        <div><h3>E a privacidade dos moradores?</h3><p>O GreenView foi pensado para cumprir a LGPD, com borrão automático de rostos e placas, dados separados por cidade e acesso com senha.</p></div>
+        <div><h3>O GreenView já está pronto?</h3><p>Sim. O MVP está pronto e já identifica mato e buracos com inteligência artificial. Agora buscamos o primeiro município piloto. O projeto é incubado na IBIINOVA, em Ibiporã (PR).</p></div>
       </div>
     </div>
   </section>
@@ -277,10 +406,10 @@
   <section class="section" style="padding-top:0;">
     <div class="wrap">
       <div class="cta">
-        <h2>Leve um piloto para a sua cidade</h2>
-        <p>Conte como a sua equipe lida com o mato alto hoje. A conversa ajuda a definir a rota, o critério e o tamanho do piloto.</p>
+        <h2>Sua cidade pode ser a primeira com o GreenView</h2>
+        <p>O caminhão já está na rua. O MVP está pronto. Falta só a sua cidade.</p>
         <div class="hero-ctas">
-          <a href="https://wa.me/5543991471404" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp (43) 99147-1404</a>
+          <a href="https://wa.me/5543991471404" target="_blank" rel="noopener" class="btn btn-primary">Quero o piloto na minha cidade</a>
           <a href="pesquisa.html" class="btn btn-ghost">Responder à pesquisa</a>
         </div>
       </div>
@@ -292,7 +421,7 @@
   <div class="wrap foot-row">
     <a href="/" class="logo"><span class="mark" aria-hidden="true"></span>GreenView</a>
     <a href="https://wa.me/5543991471404" target="_blank" rel="noopener" style="font-weight:600;color:var(--forest);text-decoration:underline;text-underline-offset:3px;">WhatsApp: (43) 99147-1404</a>
-    <span class="mono">Projeto incubado na IBIINOVA · Pesquisa de validação de mercado</span>
+    <span class="mono">Projeto incubado na IBIINOVA · Ibiporã (PR)</span>
     <img src="ibiinova.png" alt="IBIINOVA, incubadora e aceleradora de startups" width="487" height="103" loading="lazy" style="width:170px;height:auto;mix-blend-mode:multiply;">
   </div>
 </footer>
