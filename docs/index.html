@@ -47,6 +47,18 @@
       "url": "https://greenview.ia.br/",
       "inLanguage": "pt-BR",
       "publisher": { "@id": "https://greenview.ia.br/#organizacao" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://greenview.ia.br/#video-apresentacao",
+      "name": "GreenView: câmeras nos caminhões de lixo para cuidar da cidade",
+      "description": "Vídeo de apresentação da GreenView: câmeras nos caminhões que já fazem a coleta encontram mato alto e buracos e mostram no mapa onde é preciso agir.",
+      "thumbnailUrl": "https://greenview.ia.br/greenview-video-capa.jpg",
+      "contentUrl": "https://greenview.ia.br/greenview-video.mp4",
+      "uploadDate": "2027-01-01T23:00:00-03:00",
+      "duration": "PT3M52S",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://greenview.ia.br/#organizacao" }
     }
   ]
 }
@@ -225,6 +237,19 @@
   }
   @media(max-width:920px){ .flow-line{display:none;} }
 
+  /* ---- vídeo de apresentação ---- */
+  #video{scroll-margin-top:40px;}
+  .video-head{max-width:720px;margin:0 auto 32px;text-align:center;}
+  .video-head p{margin-top:14px;opacity:.8;}
+  .video-card{
+    max-width:960px;margin:0 auto;background:var(--forest);border-radius:16px;
+    padding:14px;box-shadow:var(--shadow);
+  }
+  .video-card video{
+    display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:var(--forest-2);
+  }
+  @media(max-width:600px){ .video-card{padding:8px;} }
+
   /* ---- MVP ---- */
   .mvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
   @media(max-width:940px){ .mvp-grid{grid-template-columns:1fr;} }
@@ -367,6 +392,7 @@
   <div class="wrap navrow">
     <a href="#top" class="logo"><span class="mark" aria-hidden="true"></span>GreenView</a>
     <nav class="links" aria-label="Navegação principal">
+      <a href="#video">Vídeo</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#mvp">MVP</a>
       <a href="#beneficios">Benefícios</a>
@@ -431,6 +457,23 @@
             <span>Mato alto: 1 ocorrência</span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÍDEO DE APRESENTAÇÃO -->
+  <section class="section" id="video" style="background:var(--mist);">
+    <div class="wrap">
+      <div class="video-head">
+        <span class="eyebrow">Conheça a GreenView</span>
+        <h2>Veja como o caminhão de lixo ajuda a cuidar da cidade.</h2>
+        <p>Câmeras nos caminhões que já fazem a coleta encontram mato alto e buracos, e mostram no mapa onde é preciso agir.</p>
+      </div>
+      <div class="video-card">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="greenview-video-capa.jpg" aria-label="Vídeo de apresentação da GreenView, com legendas em português">
+          <source src="greenview-video.mp4" type="video/mp4">
+          <a href="greenview-video.mp4">Assistir ao vídeo de apresentação da GreenView</a>
+        </video>
       </div>
     </div>
   </section>
